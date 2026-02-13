@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+            <div class="card shadow">
+                <div class="card-header text-center">
+                    <h2 class="mb-0">User Registration</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/web/register}" th:object="${user}">
+                        <div class="mb-3">
+                            <label class="form-label" for="username">Username</label>
+                            <input class="form-control"
+                                   id="username"
+                                   placeholder="Enter a unique username"
+                                   th:field="*{username}"
+                                   type="text">
+                            <div class="text-danger" th:errors="*{username}"
+                                 th:if="${#fields.hasErrors('username')}"></div>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="mb-3">
+                            <label class="form-label" for="firstName">First Name</label>
+                            <input class="form-control"
+                                   id="firstName"
+                                   placeholder="Enter your first name"
+                                   th:field="*{firstName}"
+                                   type="text">
+                            <div class="text-danger" th:errors="*{firstName}"
+                                 th:if="${#fields.hasErrors('firstName')}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="lastName">Last Name</label>
+                            <input class="form-control"
+                                   id="lastName"
+                                   placeholder="Enter your last name"
+                                   th:field="*{lastName}"
+                                   type="text">
+                            <div class="text-danger" th:errors="*{lastName}"
+                                 th:if="${#fields.hasErrors('lastName')}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="email">Email</label>
+                            <input class="form-control"
+                                   id="email"
+                                   placeholder="Enter your email address"
+                                   th:field="*{email}"
+                                   type="email">
+                            <div class="text-danger" th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></div>
+                        </div>
+
+                        <h5 class="mb-3 mt-4">Address</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="streetname">Street Name</label>
+                            <input class="form-control"
+                                   id="streetname"
+                                   placeholder="Enter your street name"
+                                   th:field="*{address.streetName}"
+                                   type="text">
+                            <div class="text-danger"
+                                 th:errors="*{address.streetName}"
+                                 th:if="${#fields.hasErrors('address.streetName')}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="streetnumber">Street Number</label>
+                            <input class="form-control"
+                                   id="streetnumber"
+                                   placeholder="Enter your street number"
+                                   th:field="*{address.streetNumber}"
+                                   type="number">
+                            <div class="text-danger"
+                                 th:errors="*{address.streetNumber}"
+                                 th:if="${#fields.hasErrors('address.streetNumber')}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="cityname">City Name</label>
+                            <input class="form-control"
+                                   id="cityname"
+                                   placeholder="Enter your city name"
+                                   th:field="*{address.cityName}"
+                                   type="text">
+                            <div class="text-danger"
+                                 th:errors="*{address.cityName}"
+                                 th:if="${#fields.hasErrors('address.cityName')}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="postcode">Post Code</label>
+                            <input class="form-control"
+                                   id="postcode"
+                                   placeholder="Enter your postal code"
+                                   th:field="*{address.postCode}"
+                                   type="number">
+                            <div class="text-danger"
+                                 th:errors="*{address.postCode}"
+                                 th:if="${#fields.hasErrors('address.postCode')}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="password">Password</label>
+                            <input class="form-control"
+                                   id="password"
+                                   placeholder="Create a password"
+                                   th:field="*{password}"
+                                   type="password">
+                            <div class="text-danger"
+                                 th:errors="*{password}"
+                                 th:if="${#fields.hasErrors('password')}">
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">
+                                Register
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

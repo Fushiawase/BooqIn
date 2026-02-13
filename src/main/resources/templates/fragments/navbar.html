@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Navbar Fragment</title>
+</head>
+<body>
+
+<div th:fragment="navbar">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/web">Booqin</a>
+
+            <button aria-controls="navbarSupportedContent" aria-expanded="false"
+                    aria-label="Toggle navigation"
+                    class="navbar-toggler"
+                    data-bs-target="#navbarSupportedContent"
+                    data-bs-toggle="collapse"
+                    type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/web/books/search">
+                            Recherche
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/web/books/create">
+                            Créer un livre
+                        </a>
+                    </li>
+                    <li class="nav-item" th:if="${username != ''}">
+                        <a class="nav-link"
+                           th:href="@{/web/user/profile}">
+                            Profil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/web/basket">
+                            Panier
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item" th:if="${username == ''}">
+                        <a class="nav-link" href="/web/login">Connexion</a>
+                    </li>
+                    <li class="nav-item ms-2" th:if="${username == ''}">
+                        <a class="btn btn-secondary" href="/web/register">S'inscrire</a>
+                    </li>
+
+                    <!-- If logged in: show username + logout dropdown -->
+                    <li class="nav-item dropdown" th:if="${username != ''}">
+                        <a aria-expanded="false" class="nav-link dropdown-toggle"
+                           data-bs-toggle="dropdown" href="#"
+                           id="userDropdown" role="button">
+                            <span th:text="${username}">Utilisateur</span>
+                        </a>
+                        <ul aria-labelledby="userDropdown"
+                            class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="/web/logout">
+                                    Déconnexion
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+
+</body>
+</html>

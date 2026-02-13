@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Liste des Genres</title>
+</head>
+<body>
+
+<h1>Liste des Genres</h1>
+
+<p th:if="${username != ''}">
+    Bonjour, <strong th:text="${username}">utilisateur</strong> !
+</p>
+
+<h2>Tous les genres disponibles</h2>
+<ul>
+    <li th:each="g : ${genresList}" th:text="${g.name}">
+        Genre
+    </li>
+</ul>
+
+<h3>Vos genres sélectionnés</h3>
+<ul>
+    <li th:each="sg : ${userSelectedGenres}" th:text="${sg.name}">
+        Genre sélectionné
+    </li>
+</ul>
+
+</body>
+</html>

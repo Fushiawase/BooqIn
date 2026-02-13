@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="commentDisplay(comments)" th:remove="tag">
+    <ul>
+        <li th:each="collectionComment : ${comments}">
+            <span th:text="${collectionComment.commenter.username}"></span>
+            <!-- Render the collectionComment's text (or content) -->
+            <span th:text="${collectionComment.content}"></span>
+            <form method="post" th:action="@{/web/collections/{id}/collectionComment/new(id=${collection.id})}">
+                <input name="content" type="text"/>
+                <input name="parentId" th:value="*{collectionComment.id}" type="hidden">
+                <button type="submit">
+                    <img alt="Comment icon" src="/icons/collectionComment.png">
+                </button>
+            </form>
+
+            <div th:insert="::commentDisplay(${collectionComment.replies})"
+                 th:remove="tag">
+            </div>
+        </li>
+    </ul>
+</div>
+</html>

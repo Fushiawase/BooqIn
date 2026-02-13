@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Utilisateur</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div th:if="${foundUser != null}">
+    <p>Pseudo : <span th:text="${foundUser.username}"></span></p>
+    <p>Prénom : <span th:text="${foundUser.firstName}"></span></p>
+    <p>Nom : <span th:text="${foundUser.lastName}"></span></p>
+
+    <p>Si ce n'est pas déjà fait, Cliquer <a th:href="${uri}">ici</a> pour initialiser votre compte stripe</p>
+</div>
+
+<div th:if="${foundUser == null}">
+    <p>No user found with the given username.</p>
+</div>
+
+</body>
+</html>

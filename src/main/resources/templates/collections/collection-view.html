@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Collection Comments</title>
+    <style>
+        .collectionComment {
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .reply {
+            margin-left: 20px; /* Décalage pour chaque niveau de réponse */
+        }
+    </style>
+</head>
+<body>
+<div>
+    <h1 th:text="${collection.name}"></h1>
+    <p th:text="${collection.description}"></p>
+</div>
+
+<form th:if="${!isFollowing}"
+      th:action="@{/web/collections/{id}/follow(id=${collection.id})}"
+      method="post">
+    <button type="submit">Follow the collection</button>
+</form>
+<form th:if="${isFollowing}"
+      th:action="@{/web/collections/{id}/unfollow(id=${collection.id})}"
+      method="post">
+    <button type="submit">Unfollow the collection</button>
+</form>
+
+<form method="post" th:action="@{/web/collections/{collectionId}/collectionComment/new(collectionId=${collection.id})}">
+    <input name="content" type="text"/>
+    <button type="submit">
+        <img alt="Comment icon" src="/icons/collectionComment.png">
+    </button>
+</form>
+
+<div>
+    <h2>Commentaires</h2>
+    <li th:each="collectionComment : ${rootComments}">
+        <div th:text="${collectionComment.commenter.username}"></div>
+        <!-- Render the collectionComment's text (or content) -->
+        <span th:text="${collectionComment.content}"></span>
+        <form method="post" th:action="@{/web/collections/{id}/collectionComment/new(id=${collection.id})}">
+            <input name="parentId" th:value="${collectionComment.id}" type="hidden">
+            <input name="content" type="text"/>
+            <button type="submit">
+                <img alt="Comment icon" src="/icons/collectionComment.png">
+            </button>
+        </form>
+
+        <div th:insert="fragments/collectionComment-fragment::commentDisplay(${collectionComment.replies})"
+             th:remove="tag">
+        </div>
+    </li>
+</div>
+<div>
+    <form th:action="@{/web/collections/{id}/upvote(id=${collection.id})}"
+          method="post"
+          style="display:inline;">
+        <button type="submit">👍</button>
+    </form>
+    <form th:action="@{/web/collections/{id}/downvote(id=${collection.id})}"
+          method="post"
+          style="display:inline;">
+        <button type="submit">👎</button>
+    </form>
+    <form th:action="@{/web/collections/{id}/unvote(id=${collection.id})}"
+          method="post"
+          style="display:inline;">
+        <button type="submit">Unvote</button>
+    </form>
+</div>
+</body>
+</html>

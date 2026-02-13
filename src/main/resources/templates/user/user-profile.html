@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Profil Utilisateur</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+            <div th:if="${foundUser != null}">
+                <div class="card shadow">
+                    <div class="card-header text-center">
+                        <h2 class="mb-0">Profil Utilisateur</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1">
+                            <strong>Nom d'utilisateur:</strong>
+                            <span th:text="${foundUser.username}">username</span>
+                        </p>
+                        <p class="mb-1">
+                            <strong>Prénom:</strong>
+                            <span th:text="${foundUser.firstName}">Prénom</span>
+                        </p>
+                        <p class="mb-1">
+                            <strong>Nom:</strong>
+                            <span th:text="${foundUser.lastName}">Nom</span>
+                        </p>
+                        <p class="mb-1">
+                            <strong>Email:</strong>
+                            <span th:text="${foundUser.email}">email@example.com</span>
+                        </p>
+                        <div th:if="${foundUser.address != null}">
+                            <hr/>
+                            <h5>Adresse</h5>
+                            <p class="mb-1">
+                                <strong>Rue:</strong>
+                                <span th:text="${foundUser.address.streetName}">Street Name</span>
+                            </p>
+                            <p class="mb-1">
+                                <strong>Numéro:</strong>
+                                <span th:text="${foundUser.address.streetNumber}">123</span>
+                            </p>
+                            <p class="mb-1">
+                                <strong>Ville:</strong>
+                                <span th:text="${foundUser.address.cityName}">City</span>
+                            </p>
+                            <p class="mb-1">
+                                <strong>Code postal:</strong>
+                                <span th:text="${foundUser.address.postCode}">99999</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info text-center mt-4" th:if="${username != ''}">
+                    <p class="m-0">
+                        Vous êtes connecté(e) en tant que
+                        <strong th:text="${username}">vous</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div th:if="${foundUser == null}">
+                <div class="alert alert-warning text-center" role="alert">
+                    <p class="mb-0">Aucun utilisateur trouvé.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div th:if="${!isSelfProfile}">
+        <form th:if="${!isFollowing}"
+              th:action="@{/web/user/{username}/follow(username=${foundUser.username})}" method="post">
+            <button type="submit">Follow the user</button>
+        </form>
+        <form th:if="${isFollowing}"
+              th:action="@{/web/user/{username}/unfollow(username=${foundUser.username})}" method="post">
+            <button type="submit">Unfollow the user</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

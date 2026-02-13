@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche de Livres</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+    <h1>Recherche de Livres</h1>
+
+    <form action="/web/books/search" class="mt-3 row g-3" method="get">
+        <div class="col-md-4">
+            <input class="form-control" name="title" placeholder="Titre..." type="text"/>
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" name="author" placeholder="Auteur..." type="text"/>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="dateMin" placeholder="Date min" type="date"/>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="dateMax" placeholder="Date max" type="date"/>
+        </div>
+        <div class="col-md-12 text-center">
+            <button class="btn btn-primary" type="submit">Rechercher</button>
+        </div>
+    </form>
+
+    <h2 class="mt-4">📚 Résultats</h2>
+    <ul class="list-group mt-3">
+        <li class="list-group-item d-flex justify-content-between align-items-center" th:each="book : ${books}">
+            <!-- Book title link -->
+            <a class="text-decoration-none"
+               th:href="@{/web/books/details(isbn=${book.isbn})}"
+               th:text="${book.name}">
+            </a>
+        </li>
+    </ul>
+
+    <!-- PAGINATION -->
+    <div class="mt-4 text-center">
+        <nav aria-label="Pagination">
+            <ul class="pagination justify-content-center">
+                <!-- Bouton "Précédent" -->
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/web/books/search(title=${title}, author=${author}, dateMin=${dateMin}, dateMax=${dateMax}, page=${currentPage - 1}, size=${size})}">
+                        ← Précédent
+                    </a>
+                </li>
+
+                <!-- Affichage du numéro de page -->
+                <li class="page-item disabled">
+                    <span class="page-link" th:text="'Page ' + ${currentPage + 1} + ' sur ' + ${totalPages}">
+                        Page 1 / X
+                    </span>
+                </li>
+
+                <!-- Bouton "Suivant" -->
+                <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/web/books/search(title=${title}, author=${author}, dateMin=${dateMin}, dateMax=${dateMax}, page=${currentPage + 1}, size=${size})}">
+                        Suivant →
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>

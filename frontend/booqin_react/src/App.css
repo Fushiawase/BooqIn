@@ -1,0 +1,67 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.search-box {
+  background-color: #f98138; /* Orange 400 */
+  max-width: 500px;
+  width: 100%;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.btn-orange {
+  background-color: #f98138; /* Orange 400 */
+  border-color: #e05b00; /* Orange 600 */
+  color: white;
+}
+
+.btn-orange:hover {
+  background-color: #e05b00; /* Orange 600 */
+  border-color: #b84900; /* Orange 700 */
+}
+
+.orange-100 { background-color: #fde7d4 !important; }
+.orange-200 { background-color: #fbc69a !important; }
+.orange-300 { background-color: #faa26a !important; }
+.orange-400 { background-color: #f98138 !important; }
+.orange-500 { background-color: #fd7e14 !important; }
+.orange-600 { background-color: #e05b00 !important; }
+.orange-700 { background-color: #b84900 !important; }
+.orange-800 { background-color: #8d3600 !important; }
+.orange-900 { background-color: #5c2200 !important; }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Collections</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Chaque item sera un bloc (row) avec un contour et un espace */
+        .item {
+            display: flex;
+            justify-content: space-between; /* Name/desc à gauche, poubelle à droite */
+            align-items: center; /* Centré verticalement */
+            border: 1px solid #ccc; /* Contour léger */
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Le bloc de gauche : name + desc empilés */
+        .item-left {
+            display: flex;
+            flex-direction: column; /* On empile verticalement */
+        }
+
+        .item-left p {
+            margin: 2px 0; /* Petite marge entre name et desc */
+        }
+
+        /* Le bloc de droite : icône de poubelle */
+        .item-right img {
+            height: 1.5em; /* Ajuste la taille de la poubelle */
+            width: auto;
+            cursor: pointer; /* Pointeur quand on survole l’icône */
+        }
+    </style>
+</head>
+<body>
+
+<h2>Collections</h2>
+
+<!-- On boucle sur "collections" en Thymeleaf -->
+<div class="item" th:each="col : ${collections}">
+    <!-- Partie gauche : name + desc -->
+    <div class="item-left">
+        <p th:text="${col.id}"></p>
+        <p th:text="${col.name}"></p>
+        <p th:text="${col.description}"></p>
+        <p th:text="${col.visible}"></p>
+    </div>
+
+    <!-- Partie droite : icône poubelle -->
+    <div class="item-right">
+        <form method="post" style="display:inline;" th:action="@{/web/collections/delete/{id}(id=${col.id})}">
+            <button style="border: none; background: none; padding: 0;" type="submit">
+                <img alt="Delete icon" src="/icons/trash.png">
+            </button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

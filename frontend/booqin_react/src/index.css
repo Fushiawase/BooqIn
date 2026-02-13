@@ -1,0 +1,14 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Replicate your .orange-xxx classes if desired */
+.orange-100 { background-color: #fde7d4 !important; }
+.orange-200 { background-color: #fbc69a !important; }
+.orange-300 { background-color: #faa26a !important; }
+.orange-400 { background-color: #f98138 !important; }
+.orange-500 { background-color: #fd7e14 !important; }
+.orange-600 { background-color: #e05b00 !important; }
+.orange-700 { background-color: #b84900 !important; }
+.orange-800 { background-color: #8d3600 !important; }
+.orange-900 { background-color: #5c2200 !important; }
+
+/* Additional global styles if needed */

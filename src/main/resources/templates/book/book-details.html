@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails du Livre</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-start">
+        <!-- Book details block -->
+        <div class="flex-grow-1 me-3">
+            <h1 th:text="${book.name}">Titre du Livre</h1>
+            <div class="text-center">
+                <img alt="Couverture du livre"
+                     class="img-fluid"
+                     style="max-width: 300px;"
+                     th:if="${book.imageUrl}"
+                     th:src="${book.imageUrl}"/>
+            </div>
+            <p>
+                <strong>ISBN :</strong>
+                <span th:text="${book.isbn}">00000000</span>
+            </p>
+            <p>
+                <strong>Date de publication :</strong>
+                <span th:text="${book.releaseDate}">2023-01-01</span>
+            </p>
+            <p>
+                <strong>Auteur(s) :</strong>
+                <span th:each="author, iterStat : ${book.authors}">
+                    <span th:text="${author.fullname()}">Auteur</span>
+                    <span th:if="${!iterStat.last}">, </span>
+                </span>
+            </p>
+            <div th:if="${book.synopsis}">
+                <p><strong>Synopsis :</strong></p>
+                <p class="fst-italic" th:text="${book.synopsis}">Lorem ipsum...</p>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <span class="me-2" Disponibles : th:text="${instancesNb}"></span>
+            <form method="post" th:action="@{/web/basket/add/{isbn}(isbn=${book.isbn})}">
+                <button class="btn btn-secondary" type="submit">
+                    Ajouter au panier
+                </button>
+            </form>
+        </div>
+    </div>
+<div>
+    <form th:if="${!isFollowing}"
+          th:action="@{/web/books/follow(isbn=${book.isbn})}" method="post">
+        <button type="submit">Follow the book</button>
+    </form>
+    <form th:if="${isFollowing}"
+          th:action="@{/web/books/unfollow(isbn=${book.isbn})}" method="post">
+        <button type="submit">Unfollow the book</button>
+    </form>
+
+    <form th:action="@{/web/books/{isbn}/upvote(isbn=${book.isbn})}" style="display:inline;" method="post">
+        <button type="submit">👍</button>
+    </form>
+
+    <form th:action="@{/web/books/{isbn}/downvote(isbn=${book.isbn})}" style="display:inline;" method="post">
+        <button type="submit">👎</button>
+    </form>
+    <form th:action="@{/web/books/{isbn}/unvote(isbn=${book.isbn})}" style="display:inline;" method="post">
+        <button type="submit">Unvote</button>
+    </form>
+</div>
+
+
+    <div class="mt-4">
+        <form th:action="@{/web/books/addInstance/{isbn}(isbn=${book.isbn})}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Vous possédez ce livre et voulez le prêter ?</label>
+                <label for="condition" class="form-label">En quelle condition?</label>
+                <input type="text"
+                       class="form-control"
+                       id="condition"
+                       name="condition"
+                       placeholder="Neuf, Occasion..." />
+            </div>
+            <button type="submit" class="btn btn-success">
+                Ajouter au prêt
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
